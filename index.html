@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NoOvertrading</title>
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NoOvertrading">
+<link rel="apple-touch-icon" sizes="180x180" href="./logo.png">
+<link rel="icon" type="image/png" href="./logo.png">
+<link rel="manifest" id="mf">
+<style>
+:root{--bg:#0d1117;--pn:#161b22;--ln:#262c36;--tx:#e6edf3;--mu:#8b949e;--g:#089981;--r:#f23645;--au:#f5b841;--bl:#2962ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:manipulation}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,select{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--ln);border-radius:7px;padding:5px 9px;cursor:pointer}
+.row{display:flex;align-items:center;gap:6px}
+#hd{padding:5px 8px;justify-content:space-between;border-bottom:1px solid var(--ln)}
+#hd b{font-size:14px}#hd small{display:block;font-size:8.5px;letter-spacing:.8px;color:var(--mu)}
+.ver{font-size:9px;border:1px solid var(--ln);border-radius:5px;padding:1px 4px;color:var(--mu)}
+#pro{background:linear-gradient(135deg,#f5b841,#d9901a);color:#1a1200;font-weight:700;border:0}
+#sc{padding:4px 8px;justify-content:space-between;background:#0a2a24;border-bottom:1px solid #0e4a3f;font-size:12px}
+#sc strong{color:#3ddc97;font-size:14px}
+#tb2{padding:4px 8px;gap:6px;overflow-x:auto;scrollbar-width:none}
+#tfs button{padding:4px 8px;font-size:12px}#tfs button.on{background:var(--bl);border-color:var(--bl)}
+#as{max-width:150px;font-weight:600}
+#main{flex:1 1 62%;min-height:0;display:flex}
+#tools{width:38px;display:flex;flex-direction:column;gap:3px;padding:3px;border-right:1px solid var(--ln);overflow:hidden}
+#tools button{padding:0;height:34px;font-size:15px;position:relative;flex:none}
+#tools button.on{background:var(--bl);border-color:var(--bl)}
+#tools .lk::after{content:"🔒";position:absolute;right:-1px;bottom:-2px;font-size:8px}
+#cw{flex:1;position:relative;min-width:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bol{padding:6px 8px;border-top:1px solid var(--ln);background:var(--pn);position:relative}
+#bol .row{margin-bottom:5px}
+#bol input{width:56px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:4px;font-size:12px}
+.act{display:grid;grid-template-columns:1.2fr 1.2fr .8fr .9fr;gap:5px}
+.act button{height:44px;font-weight:800;font-size:13px;border:0;color:#fff}
+#bb{background:var(--g)}#bs{background:var(--r)}#bz{background:#444c56}#be{background:#1f6feb}
+#cd{display:none;position:absolute;inset:0;background:rgba(13,17,23,.96);z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:6px}
+#cd .t{font-size:26px;font-weight:800;color:var(--r)}
+.a-btn{display:inline-block;text-decoration:none;text-align:center;background:var(--g);color:#fff;font-weight:700;padding:8px 12px;border-radius:8px;font-size:13px}
+.m{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:20;align-items:center;justify-content:center;padding:12px}
+.m.on{display:flex}
+.mb{background:var(--pn);border:1px solid var(--ln);border-radius:12px;width:100%;max-width:480px;max-height:92dvh;overflow:auto;padding:14px}
+.mb h2{font-size:16px;margin-bottom:8px}.mb p{color:var(--mu);line-height:1.45;margin-bottom:8px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1}.tabs .on{background:var(--bl);border-color:var(--bl)}
+.card{border:1px solid var(--ln);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--bg)}
+.card h3{font-size:14px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.card p{margin:4px 0 8px;font-size:12px}.card.hot{border-color:var(--au)}
+.bd{background:var(--r);color:#fff;font-size:10px;border-radius:5px;padding:2px 5px}
+.old{text-decoration:line-through;color:var(--mu);font-weight:400;font-size:12px}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%);background:#1f2937;border:1px solid var(--ln);padding:8px 12px;border-radius:9px;z-index:40;display:none;max-width:90%;text-align:center}
+.bar{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--g)}
+</style>
+</head>
+<body>
+<div id="hd" class="row">
+ <div class="row"><img src="./logo.png" alt="NoOvertrading" style="width:32px;height:32px;border-radius:7px;object-fit:cover;">
+  <div><b>NoOvertrading</b> <span class="ver">v1.2</span><small>SIMULADOR ANTI-TILT</small></div><span id="fnd" style="display:none" title="Founder">👑</span></div>
+ <div class="row"><button id="inst">📲 Instalar</button><button id="pro">👑 PRO / LOJA</button></div>
+</div>
+<div id="sc" class="row"><span>Capital Real Salvo: <strong id="sv">R$ 0,00</strong></span><button id="rk" style="padding:2px 7px;font-size:11px">🎖 Missões</button></div>
+<div id="tb2" class="row"><select id="as"></select><div id="tfs" class="row"></div><span id="px" style="margin-left:auto;font-weight:700"></span></div>
+<div id="main">
+ <div id="tools"></div>
+ <div id="cw"><canvas id="cv"></canvas></div>
+</div>
+<div id="bol">
+ <div class="row" style="justify-content:space-between"><span>Saldo <b id="bal"></b></span><span>P&amp;L <b id="pl">R$ 0,00</b></span><span id="mz" style="color:var(--au)"></span></div>
+ <div class="row">Lote <select id="lot"><option>1</option><option>2</option><option>5</option><option>10</option></select>
+  SL% <input id="slp" type="number" step=".1" value="0.5"> TP% <input id="tpp" type="number" step=".1" value="1"></div>
+ <div class="act"><button id="bb">COMPRAR</button><button id="bs">VENDER</button><button id="bz">ZERAR</button><button id="be">🛡️ BE</button></div>
+ <div id="cd"><div>⏳ Pausa anti-tilt: respire. Você ainda pode analisar o gráfico.</div><div class="t" id="cdt">05:00</div>
+  <div class="row"><button id="tst">Teste Rápido (15s)</button><a class="a-btn" id="tkt" href="https://pay.kiwify.com.br/DxGLyyP" target="_blank" rel="noopener noreferrer">Ticket Segunda Chance R$ 5,00</a></div></div>
+</div>
+
+<div class="m" id="mT"><div class="mb"><h2>Termos de Uso</h2>
+ <p>O NoOvertrading é um simulador estritamente educacional e recreativo. Opera 100% com saldo fictício. Nada aqui é recomendação de investimento, e os resultados simulados não garantem resultados reais.</p>
+ <button id="ag" style="width:100%;background:var(--g);border:0;padding:10px;font-weight:700">Li e concordo</button></div></div>
+
+<div class="m" id="mI"><div class="mb"><h2>📲 Instalar no celular</h2>
+ <p><b>iPhone (Safari):</b> toque em Compartilhar (⬆) e depois em Adicionar à Tela de Início.<br><b>Android (Chrome):</b> menu ⋮ e depois Instalar aplicativo.</p>
+ <button class="cl" style="width:100%">Fechar</button></div></div>
+
+<div class="m" id="mM"><div class="mb"><h2 id="rkt"></h2><div class="bar"><i id="xpb"></i></div><div id="ml"></div><button class="cl" style="width:100%">Fechar</button></div></div>
+
+<div class="m" id="mC"><div class="mb"><h2>🏆 Certificado de Aprovação</h2><p id="ct"></p><button class="cl" style="width:100%">Fechar</button></div></div>
+
+<div class="m" id="mS"><div class="mb"><h2>👑 PRO / Loja</h2>
+ <div class="tabs"><button class="on" data-t="p1">Planos</button><button data-t="p2">Passes Avulsos</button></div>
+ <div id="p1"></div><div id="p2" style="display:none"></div>
+ <button class="cl" style="width:100%">Fechar</button></div></div>
+
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),LS='nov12',K='https://pay.kiwify.com.br/';
+let S={plan:'free',until:0,sh:0,bal:10000,saved:0,xp:0,ms:[0,0,0],ok:0,mesa:0,clean:0,lossSum:0,lossN:0,cd:0,beUsed:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const isPro=()=>S.plan=='pro'||S.plan=='vit'||S.until>Date.now();
+const R=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+let sess=S.bal,pos=null,clicks=[],T0=0,speed=1,off=0;
+const now=()=>Date.now()+off;
+/* sons */
+let ac;function snd(f,d=.08){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3800)}
+/* ativos: id,rotulo,grupo,pro,base,dec,vol,ws,tz */
+const G=['Criptomoedas 24h (Binance ao vivo)','Mercado Brasileiro — B3','Índices EUA, Forex e Commodities'],BR='America/Sao_Paulo';
+const A=[['BTC','BTC/USDT',0,0,95000,2,6e-4,'btcusdt'],['ETH','ETH/USDT',0,0,3300,2,7e-4,'ethusdt'],['SOL','SOL/USDT',0,1,180,2,9e-4,'solusdt'],['XRP','XRP/USDT',0,1,2.4,4,9e-4,'xrpusdt'],['DOGE','DOGE/USDT',0,1,.35,5,1e-3,'dogeusdt'],['BNB','BNB/USDT',0,1,650,2,6e-4,'bnbusdt'],
+['WIN','WIN (Mini-Índice)',1,1,130000,0,4e-4,0,BR],['WDO','WDO (Mini-Dólar)',1,1,5500,1,3e-4,0,BR],['PETR4','PETR4',1,1,38,2,4e-4,0,BR],['VALE3','VALE3',1,1,62,2,4e-4,0,BR],['ITUB4','ITUB4',1,1,33,2,3e-4,0,BR],['BBAS3','BBAS3',1,1,27,2,4e-4,0,BR],
+['XAU','XAU/USD (Ouro · PAXG)',2,1,2700,2,3e-4,'paxgusdt'],['US100','US100 (Nasdaq 100)',2,1,21000,1,4e-4],['US500','US500 (S&P 500)',2,1,6000,1,3e-4],['EUR','EUR/USD',2,1,1.08,4,1.5e-4],['GBP','GBP/USD',2,1,1.27,4,1.8e-4],['NVDA','NVDA',2,1,140,2,6e-4]].map(a=>({id:a[0],n:a[1],g:a[2],pro:a[3],base:a[4],dec:a[5],vol:a[6],ws:a[7],tz:a[8]}));
+const TF=[['1m',6e4],['5m',3e5],['15m',9e5],['1h',36e5],['1D',864e5]];
+const g3=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.6;
+let cur=A[0],tf=0,D={},price=0,cs={},live=0,lastWs=0,ws=null;
+function build(a){price=a.base*(1+(Math.random()-.5)*.01);cs={};
+ TF.forEach(([k,ms])=>{const arr=[];let c=price;const r=a.vol*Math.sqrt(ms/6e4)*(k=='1D'?.6:1);
+  for(let i=0;i<160;i++){const t=Math.floor(now()/ms)*ms-i*ms,o=c/(1+g3()*r);arr.unshift({t,o,h:Math.max(o,c)*(1+Math.random()*r*.5),l:Math.min(o,c)*(1-Math.random()*r*.5),c});c=o}
+  cs[k]=arr});D[a.id]={cs,dr:D[a.id]?.dr||[]}}
+function tick(p){price=p;TF.forEach(([k,ms])=>{const a=cs[k],l=a[a.length-1],b=Math.floor(now()/ms)*ms;
+ if(b>l.t)a.push({t:b,o:l.c,h:p,l:p,c:p});else{l.c=p;l.h=Math.max(l.h,p);l.l=Math.min(l.l,p)}if(a.length>400)a.shift()});chkPos();draw()}
+function setAsset(a){cur=a;if(!D[a.id])build(a);else{cs=D[a.id].cs;price=cs['1m'][cs['1m'].length-1].c}
+ pend=[];connect();draw()}
+function connect(){try{ws&&ws.close()}catch(e){}ws=null;live=0;if(!cur.ws)return;
+ try{const my=cur;ws=new WebSocket('wss://stream.binance.com:9443/ws/'+cur.ws+'@trade');
+ ws.onmessage=e=>{if(my!==cur||speed>1)return;const p=+JSON.parse(e.data).p;if(!p)return;lastWs=Date.now();
+  if(!live){live=1;my.base=p;build(my)}tick(price=p)};ws.onerror=()=>{};ws.onclose=()=>{}}catch(e){}}
+setInterval(()=>{const n=speed>1?5:1;if(speed>1)off+=1600;
+ if(!cur.ws||speed>1||Date.now()-lastWs>3000)for(let i=0;i<n;i++)tick(price*(1+g3()*cur.vol*.12));},400);
+/* posicao */
+const mult=()=>+$('#lot').value*20000;
+const pnl=p=>pos?(p-pos.e)/pos.e*pos.d*pos.l:0;
+function chkPos(){if(!pos)return;if(pos.sl&&((pos.d>0&&price<=pos.sl)||(pos.d<0&&price>=pos.sl)))closePos(pos.sl,'SL');
+ else if(pos.tp&&((pos.d>0&&price>=pos.tp)||(pos.d<0&&price<=pos.tp)))closePos(pos.tp,'TP');ui()}
+function open(d){if(!agreed())return;
+ if(S.cd>Date.now()){const av=S.lossN?S.lossSum/S.lossN:50;S.saved+=Math.max(50,av);save();ui();snd(200,.15);return toast('🛡️ Impulso bloqueado: prejuízo virtual evitado');}
+ if(pos)return toast('Zere a posição atual antes de abrir outra.');
+ const t=Date.now();clicks=clicks.filter(x=>t-x<12e4);clicks.push(t);
+ const sp=+$('#slp').value||0,tp=+$('#tpp').value||0;
+ pos={d,e:price,l:mult(),sl:sp?price*(1-d*sp/100):0,tp:tp?price*(1+d*tp/100):0,be:0};
+ snd(d>0?660:440);if(pos.sl&&pos.tp)mission(0);
+ if(clicks.length>5)startCD(true);ui();draw()}
+function closePos(p,why){if(!pos)return;const v=pnl(p);S.bal+=v;
+ if(v<0){S.lossSum+=-v;S.lossN++}else if(v>=0&&(pos.be||v>0))mission(1);
+ S.clean++;if(S.clean>=3)mission(2);
+ snd(v>=0?880:300,.15);toast((why?why+': ':'')+(v>=0?'+':'')+R(v));pos=null;
+ if(S.mesa){if(S.bal>=55000){S.mesa=0;$('#ct').textContent='Parabéns! Você atingiu +10% sem romper o limite de -5% no Desafio Mesa Proprietária. Saldo final fictício: '+R(S.bal)+'. Emitido em '+new Date().toLocaleDateString('pt-BR')+'.';show('mC');S.bal=10000}
+  else if(S.bal<=47500){S.mesa=0;S.bal=10000;toast('Desafio encerrado: limite de -5% atingido.')}}
+ sess=sess||S.bal;if(!S.mesa&&(sess-S.bal)/sess>.15)startCD(true);save();ui();draw()}
+function startCD(real,sec){if(real&&S.sh>0){S.sh--;S.clean=0;sess=S.bal;clicks=[];save();return toast('🛡️ Escudo Anti-Tilt usado: punição evitada.')}
+ S.cd=Date.now()+(sec||(isPro()?60:300))*1e3;if(real)S.clean=0;clicks=[];sess=S.bal;save();ui()}
+$('#bb').onclick=()=>open(1);$('#bs').onclick=()=>open(-1);$('#bz').onclick=()=>pos?closePos(price,'Zerado'):toast('Sem posição aberta.');
+$('#be').onclick=()=>{if(!isPro())return show('mS');if(!pos)return toast('Sem posição aberta.');
+ if(pnl(price)<=0)return toast('BE só funciona com a operação no lucro.');pos.sl=pos.e;pos.be=1;toast('🛡️ Stop movido para a entrada (zero a zero).');ui();draw()};
+$('#tst').onclick=()=>startCD(false,15);
+/* missoes */
+const MS=[['Abra uma operação com Stop Loss e Take Profit',40],['Feche uma operação no lucro ou use 🛡️ BE',60],['Faça 3 operações seguidas sem ser punido',100]];
+const RK=[[0,'Iniciante Impulsivo'],[50,'Operador Disciplinado'],[150,'Gestor de Mesa']];
+const rank=()=>RK.filter(r=>S.xp>=r[0]).pop()[1];
+function mission(i){if(S.ms[i])return;S.ms[i]=1;S.xp+=MS[i][1];save();toast('🎯 Missão cumprida! +'+MS[i][1]+' XP · '+rank());ui()}
+function renderM(){$('#rkt').textContent='🎖 '+rank()+' · '+S.xp+' XP';$('#xpb').style.width=Math.min(100,S.xp/2)+'%';
+ $('#ml').innerHTML=MS.map((m,i)=>'<div class="card"><h3>'+(S.ms[i]?'✅ ':'⬜ ')+m[0]+'<span>+'+m[1]+'</span></h3></div>').join('')}
+$('#rk').onclick=()=>{renderM();show('mM')};
+/* ui */
+function ui(){$('#bal').textContent=R(S.bal);const v=pnl(price);$('#pl').textContent=R(v);$('#pl').style.color=v>=0?'#3ddc97':'#ff6b78';
+ $('#sv').textContent=R(S.saved);$('#px').textContent=price.toFixed(cur.dec);
+ $('#mz').textContent=S.mesa?'MESA '+((S.bal/50000-1)*100).toFixed(1)+'%':(S.sh?'🛡️×'+S.sh:'');
+ $('#fnd').style.display=S.plan=='vit'?'inline':'none';
+ const left=Math.ceil((S.cd-Date.now())/1e3);$('#cd').style.display=left>0?'flex':'none';
+ if(left>0)$('#cdt').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+ $('#pro').textContent=S.plan=='vit'?'👑 FOUNDER':(isPro()?'👑 PRO ATIVO':'👑 PRO / LOJA');
+ buildSel();buildTools()}
+setInterval(()=>{if(S.cd)ui()},500);
+let selSig='';function buildSel(){const sig=isPro()+''+cur.id;if(sig==selSig)return;selSig=sig;
+ $('#as').innerHTML=G.map((g,i)=>'<optgroup label="'+g+'">'+A.filter(a=>a.g==i).map(a=>'<option value="'+a.id+'"'+(a.id==cur.id?' selected':'')+'>'+a.n+(a.pro&&!isPro()?' 🔒 (PRO)':a.pro?' (PRO)':' (GRÁTIS)')+'</option>').join('')+'</optgroup>').join('')}
+$('#as').onchange=e=>{const a=A.find(x=>x.id==e.target.value);if(a.pro&&!isPro()){e.target.value=cur.id;return show('mS')}setAsset(a);ui()};
+$('#tfs').innerHTML=TF.map((t,i)=>'<button data-i="'+i+'" class="'+(i==tf?'on':'')+'">'+t[0]+'</button>').join('');
+$('#tfs').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;tf=+i;[...$('#tfs').children].forEach((b,j)=>b.classList.toggle('on',j==tf));draw()};
+/* ferramentas */
+const TL=[['cur','↖',0],['hl','─',0],['tl','╱',1],['rc','▭',1],['rr','⚖️',1],['ind','📊',1],['rp','⏩ 5x',1],['clr','✕',0]];
+let tool='cur',pend=[],ind=0,sig2='';
+function buildTools(){const s=isPro()+tool+ind+speed;if(s==sig2)return;sig2=s;
+ $('#tools').innerHTML=TL.map(t=>'<button data-k="'+t[0]+'" class="'+(t[2]&&!isPro()?'lk ':'')+((tool==t[0]||(t[0]=='ind'&&ind)||(t[0]=='rp'&&speed>1))?'on':'')+'"'+(t[0]=='rp'?' style="font-size:10px"':'')+'>'+t[1]+'</button>').join('')}
+$('#tools').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;const t=TL.find(x=>x[0]==k);
+ if(t[2]&&!isPro())return show('mS');pend=[];
+ if(k=='clr'){D[cur.id].dr=[];toast('Desenhos limpos');}
+ else if(k=='ind')ind=!ind;else if(k=='rp'){speed=speed>1?1:5;if(speed==1)off=0;toast(speed>1?'⏩ Replay 5x ligado':'Replay desligado')}
+ else tool=k;sig2='';buildTools();draw()};
+/* grafico */
+const cv=$('#cv'),cx=cv.getContext('2d');let W,H;
+function rs(){const r=$('#cw').getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw()}
+addEventListener('resize',rs);
+const N=70,PR=54,PB=16;let vis,y0,y1,ms,i0;
+const X=t=>((t-vis[0].t)/ms+.5)*((W-PR)/(N+3)),Y=p=>(H-PB)-(p-y0)/(y1-y0)*(H-PB-8)-0;
+const Pt=(x,y)=>({t:vis[0].t+(x/((W-PR)/(N+3))-.5)*ms,p:y0+((H-PB-y)/(H-PB-8))*(y1-y0)});
+const ema=(a,n)=>{let k=2/(n+1),e=a[0].c;return a.map(c=>e=c.c*k+e*(1-k))};
+function draw(){if(!W)return;const all=cs[TF[tf][0]];ms=TF[tf][1];vis=all.slice(-N);
+ let lo=Math.min(...vis.map(c=>c.l)),hi=Math.max(...vis.map(c=>c.h));
+ if(pos){[pos.sl,pos.tp,pos.e].forEach(v=>{if(v){lo=Math.min(lo,v);hi=Math.max(hi,v)}})}
+ const pd=(hi-lo)*.08||1;y0=lo-pd;y1=hi+pd;cx.clearRect(0,0,W,H);cx.font='10px sans-serif';
+ cx.strokeStyle='#1c222b';cx.fillStyle='#8b949e';cx.lineWidth=1;
+ for(let i=0;i<=5;i++){const p=y0+(y1-y0)*i/5,y=Y(p);cx.beginPath();cx.moveTo(0,y);cx.lineTo(W-PR,y);cx.stroke();cx.fillText(p.toFixed(cur.dec),W-PR+4,y+3)}
+ const f=new Intl.DateTimeFormat('pt-BR',{timeZone:cur.tz,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',hourCycle:'h23'});
+ for(let i=5;i<vis.length;i+=14){const x=X(vis[i].t),s=f.format(new Date(vis[i].t)),tx=tf==4?s.split(' ')[0]:s.split(' ').pop();cx.fillText(tx,x-14,H-4)}
+ const w=Math.max(1,(W-PR)/(N+3)*.7);
+ vis.forEach(c=>{const x=X(c.t),u=c.c>=c.o,col=u?'#089981':'#f23645';cx.strokeStyle=cx.fillStyle=col;
+  cx.beginPath();cx.moveTo(x,Y(c.h));cx.lineTo(x,Y(c.l));cx.stroke();const a=Y(c.o),b=Y(c.c);cx.fillRect(x-w/2,Math.min(a,b),w,Math.max(1,Math.abs(a-b)))});
+ if(ind){const E=(n,col)=>{const e=ema(all,n).slice(-N);cx.strokeStyle=col;cx.lineWidth=1.3;cx.beginPath();e.forEach((v,i)=>{const x=X(vis[i].t);i?cx.lineTo(x,Y(v)):cx.moveTo(x,Y(v))});cx.stroke()};E(9,'#3ddc97');E(21,'#f5d442');
+  const up=[],lw=[];for(let i=0;i<vis.length;i++){const j=all.length-N+i,sl=all.slice(Math.max(0,j-19),j+1).map(c=>c.c),m=sl.reduce((a,b)=>a+b)/sl.length,sd=Math.sqrt(sl.reduce((a,b)=>a+(b-m)**2,0)/sl.length);up.push(m+2*sd);lw.push(m-2*sd)}
+  cx.strokeStyle='#58a6ff';cx.lineWidth=1;[up,lw].forEach(L=>{cx.beginPath();L.forEach((v,i)=>{const x=X(vis[i].t);i?cx.lineTo(x,Y(v)):cx.moveTo(x,Y(v))});cx.stroke()})}
+ cx.lineWidth=1;
+ const HL=(p,col,lab,dash)=>{const y=Y(p);cx.strokeStyle=col;cx.setLineDash(dash?[5,4]:[]);cx.beginPath();cx.moveTo(0,y);cx.lineTo(W-PR,y);cx.stroke();cx.setLineDash([]);cx.fillStyle=col;cx.fillRect(W-PR,y-7,PR,14);cx.fillStyle='#fff';cx.fillText((lab||'')+p.toFixed(cur.dec),W-PR+2,y+3)};
+ HL(price,'#8b949e','',1);
+ if(pos){HL(pos.e,'#2962ff','E ',1);pos.sl&&HL(pos.sl,'#f23645','SL ',1);pos.tp&&HL(pos.tp,'#089981','TP ',1)}
+ (D[cur.id].dr||[]).forEach(d=>shape(d));if(pend.length)shape({k:tool,p:pend,pv:1})}
+function shape(d){const P=d.p.map(q=>[X(q.t),Y(q.p)]);cx.lineWidth=1.5;cx.setLineDash([]);
+ if(d.k=='hl'){cx.strokeStyle='#f5b841';cx.beginPath();cx.moveTo(0,P[0][1]);cx.lineTo(W-PR,P[0][1]);cx.stroke()}
+ else if(d.k=='tl'&&P[1]){cx.strokeStyle='#58a6ff';const dx=P[1][0]-P[0][0],dy=P[1][1]-P[0][1];cx.beginPath();cx.moveTo(P[0][0],P[0][1]);cx.lineTo(P[0][0]+dx*40,P[0][1]+dy*40);cx.stroke()}
+ else if(d.k=='rc'&&P[1]){cx.fillStyle='rgba(245,184,65,.18)';cx.strokeStyle='#f5b841';cx.fillRect(P[0][0],P[0][1],P[1][0]-P[0][0],P[1][1]-P[0][1]);cx.strokeRect(P[0][0],P[0][1],P[1][0]-P[0][0],P[1][1]-P[0][1])}
+ else if(d.k=='rr'){const c=['#8b949e','#f23645','#089981'];P.forEach((q,i)=>{cx.strokeStyle=c[i];cx.beginPath();cx.moveTo(q[0]-30,q[1]);cx.lineTo(q[0]+90,q[1]);cx.stroke()});
+  if(P[2]){const e=d.p[0].p,rk=Math.abs(e-d.p[1].p),rw=Math.abs(d.p[2].p-e);cx.fillStyle='#fff';cx.font='bold 11px sans-serif';cx.fillText('Risco x Ganho 1:'+(rk?(rw/rk).toFixed(2):'—'),P[0][0]-28,P[0][1]-6);cx.font='10px sans-serif'}}
+ P.forEach(q=>{cx.fillStyle='#fff';cx.fillRect(q[0]-2,q[1]-2,4,4)})}
+cv.addEventListener('pointerdown',e=>{if(tool=='cur'||!vis)return;const r=cv.getBoundingClientRect(),q=Pt(e.clientX-r.left,e.clientY-r.top);pend.push(q);
+ const need={hl:1,tl:2,rc:2,rr:3}[tool];if(pend.length>=need){D[cur.id].dr.push({k:tool,p:pend});pend=[];snd(520,.05)}draw()});
+/* modais */
+function show(id){$('#'+id).classList.add('on')}
+document.querySelectorAll('.cl').forEach(b=>b.onclick=()=>b.closest('.m').classList.remove('on'));
+$('#pro').onclick=()=>show('mS');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#p1').style.display=b.dataset.t=='p1'?'':'none';$('#p2').style.display=b.dataset.t=='p2'?'':'none'});
+const L=(u,t)=>'<a class="a-btn" style="display:block" href="'+K+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
+$('#p1').innerHTML=
+'<div class="card"><h3>Plano Grátis <span>R$ 0/mês</span></h3><p>BTC e ETH, ferramentas básicas (cursor, linha horizontal, limpar) e punição de 5 min.</p></div>'+
+'<div class="card"><h3>Passe Fim de Semana 48h <span>R$ 9,90 único</span></h3><p>Libera todos os 18 ativos e ferramentas PRO durante o fim de semana.</p>'+L('UxKbR6Y','Comprar Passe 48h')+'</div>'+
+'<div class="card hot"><h3>Plano PRO Mensal <span class="bd">🔥 OFERTA 1º MÊS</span></h3><p><span class="old">R$ 29,90</span> <b>R$ 19,90 no 1º mês</b>, depois R$ 29,90/mês. Todos os 18 ativos, punição reduzida para 1 min, ferramentas ilimitadas e Ranking Oficial.</p>'+L('BhvPEoE','Assinar PRO')+'</div>'+
+'<div class="card"><h3>Acesso Vitalício Founder <span>R$ 97,00 único</span></h3><p>Acesso eterno a tudo + selo exclusivo 👑 no topo.</p>'+L('L43qk4G','Quero ser Founder')+'</div>';
+$('#p2').innerHTML=
+'<div class="card"><h3>Ticket Segunda Chance <span>R$ 5,00</span></h3><p>Zera a punição atual e recarrega a banca na hora.</p>'+L('DxGLyyP','Comprar Ticket')+'</div>'+
+'<div class="card"><h3>Conta Baleia R$ 1 Milhão <span>R$ 7,90</span></h3><p>Saldo fictício de R$ 1.000.000,00 para treinar com lotes grandes.</p>'+L('tKgsTOa','Comprar Conta Baleia')+'</div>'+
+'<div class="card"><h3>Escudo Anti-Tilt / Vida Extra <span>R$ 6,90</span></h3><p>+1 escudo que cancela a próxima punição.</p>'+L('gOa7UXZ','Comprar Escudo')+'</div>'+
+'<div class="card"><h3>Desafio Mesa Proprietária <span>R$ 19,90</span></h3><p>Modo exame: banca de R$ 50.000, meta de +10%, limite de perda de -5% e certificado digital de aprovação.</p>'+L('DMNEx8H','Comprar Desafio')+'</div>';
+/* termos, PWA */
+const agreed=()=>{if(S.ok)return true;show('mT');return false};
+$('#ag').onclick=()=>{S.ok=1;save();$('#mT').classList.remove('on')};
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+$('#inst').onclick=()=>{if(dp){dp.prompt();dp=null}else show('mI')};
+try{const mf={name:'NoOvertrading',short_name:'NoOvertrading',start_url:'./index.html',display:'standalone',background_color:'#0d1117',theme_color:'#0d1117',icons:[{src:new URL('./logo.png',location.href).href,sizes:'192x192',type:'image/png'},{src:new URL('./logo.png',location.href).href,sizes:'512x512',type:'image/png'}]};
+ $('#mf').href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}))}catch(e){}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+/* retorno Kiwify */
+(function(){const q=new URLSearchParams(location.search),c=(q.get('liberar')||'').toUpperCase();if(!c)return;let m='';
+ if(c=='TICKET'){S.cd=0;S.bal=10000;sess=10000;m='🎟️ Ticket ativado: punição zerada e banca recarregada!'}
+ else if(c=='ESCUDO'){S.sh++;m='🛡️ +1 Escudo Anti-Tilt adicionado!'}
+ else if(c=='BALEIA'){S.bal=1e6;sess=1e6;m='🐋 Conta Baleia ativada: R$ 1.000.000,00!'}
+ else if(c=='FIMDESEMANA'){S.until=Date.now()+48*36e5;m='🎉 Passe 48h ativo: todos os ativos e ferramentas PRO liberados!'}
+ else if(c=='MESA'){S.mesa=1;S.bal=50000;sess=50000;m='🏁 Desafio Mesa Proprietária ativo: meta +10%, limite -5%.'}
+ else if(c=='PRO'){S.plan='pro';m='👑 Plano PRO ativado! Bem-vindo.'}
+ else if(c=='VITALICIO'){S.plan='vit';m='👑 Acesso Vitalício Founder ativado! Bem-vindo.'}
+ if(m){save();setTimeout(()=>toast(m),600)}
+ history.replaceState(null,'',location.pathname)})();
+/* inicio */
+sess=S.bal;build(cur);buildSel();buildTools();rs();ui();connect();if(!S.ok)show('mT');
+</script>
+</body>
+</html>
