@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NoOvertrading">
-<link rel="apple-touch-icon" sizes="180x180" href="./logo.png">
-<link rel="icon" type="image/png" href="./logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./logo.png.jpg">
+<link rel="icon" type="image/png" href="./logo.png.jpg">
 <link rel="manifest" id="mf">
 <style>
 :root{--bg:#0d1117;--pn:#161b22;--ln:#262c36;--tx:#e6edf3;--mu:#8b949e;--g:#089981;--r:#f23645;--au:#f5b841;--bl:#2962ff}
@@ -248,7 +248,7 @@ const agreed=()=>{if(S.ok)return true;show('mT');return false};
 $('#ag').onclick=()=>{S.ok=1;save();$('#mT').classList.remove('on')};
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 $('#inst').onclick=()=>{if(dp){dp.prompt();dp=null}else show('mI')};
-try{const mf={name:'NoOvertrading',short_name:'NoOvertrading',start_url:'./index.html',display:'standalone',background_color:'#0d1117',theme_color:'#0d1117',icons:[{src:new URL('./logo.png',location.href).href,sizes:'192x192',type:'image/png'},{src:new URL('./logo.png',location.href).href,sizes:'512x512',type:'image/png'}]};
+try{const mf={name:'NoOvertrading',short_name:'NoOvertrading',start_url:'./index.html',display:'standalone',background_color:'#0d1117',theme_color:'#0d1117',icons:[{src:new URL('./logo.png.jpg',location.href).href,sizes:'192x192',type:'image/png'},{src:new URL('./logo.png.jpg',location.href).href,sizes:'512x512',type:'image/png'}]};
  $('#mf').href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}))}catch(e){}
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 /* retorno Kiwify */
