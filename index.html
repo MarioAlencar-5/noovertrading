@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
- <meta name="monetag" content="c9cb9b38720c0b919a3ef239825b034d">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' https://pay.kiwify.com.br">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>NoOvertrading</title>
 <meta name="theme-color" content="#0f141c">
@@ -374,8 +374,11 @@ sess=S.bal;build(cur);buildSel();buildTools();rs();ui();connect();loadQuote();if
 </script>
  <script>
   (function() {
-    var estado = JSON.stringify(localStorage);
-    var ehPago = estado.includes('"pro":true') || estado.includes('"vitalicio":true') || estado.includes('PRO') || estado.includes('VITALICIO') || estado.includes('FIMDESEMANA');
+    var ehPago = false;
+    try {
+      var st = JSON.parse(localStorage.getItem('nov12') || '{}');
+      ehPago = st.plan === 'pro' || st.plan === 'vit' || (+st.until || 0) > Date.now();
+    } catch (e) {}
     if (!ehPago) {
       var s = document.createElement('script');
       s.dataset.zone = '12389442';
@@ -383,11 +386,6 @@ sess=S.bal;build(cur);buildSel();buildTools();rs();ui();connect();loadQuote();if
       [document.documentElement, document.body].filter(Boolean).pop().appendChild(s);
     }
   })();
-</script>
-<script>
-  setInterval(() => {
-    document.querySelectorAll('a[href*="netlify.com"], [id*="netlify"]').forEach(el => el.remove());
-  }, 1000);
 </script>
 
 </body>
