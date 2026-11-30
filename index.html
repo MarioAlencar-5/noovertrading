@@ -62,6 +62,8 @@ button:active{transform:translateY(1px)}
 #bb{background:var(--g)}#bs{background:var(--r)}#bz{background:#3b4452}#be{background:#1f6feb}
 #cd{display:none;position:absolute;inset:0;background:rgba(8,11,15,.97);z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:6px}
 #cd .t{font-size:26px;font-weight:800;color:var(--r)}
+#cdm{display:none}
+#cdl{display:none}
 .a-btn{display:inline-block;text-decoration:none;text-align:center;background:var(--g);color:#fff;font-weight:700;padding:8px 12px;border-radius:8px;font-size:13px}
 .m{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:20;align-items:center;justify-content:center;padding:12px}
 .m.on{display:flex}
@@ -82,7 +84,26 @@ html,body{font-size:14px}#hd b{font-size:20px}#sc{font-size:14px}#sc strong{font
 #tools{width:46px}#tools button{height:42px;font-size:17px}
 #bol{display:flex;align-items:center;gap:22px;padding:10px 16px}#bol .row{margin:0;white-space:nowrap;font-size:14px}
 .act{flex:1;max-width:580px;margin-left:auto}.act button{height:46px;font-size:14px}
-#bol input{width:66px;font-size:14px}.mb{max-width:560px}.card p{font-size:13px}}
+#bol input{width:66px;font-size:14px}.mb{max-width:560px}.card p{font-size:13px}
+/* Cooldown Anti-Tilt: card flutuante centralizado no PC */
+#cd{position:fixed;inset:auto;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);z-index:90;
+ width:90%;max-width:440px;max-height:92vh;overflow:auto;padding:24px;border-radius:16px;
+ background:rgba(15,20,28,.94);border:2px solid #ef4444;box-shadow:0 20px 50px rgba(0,0,0,.85),0 0 22px rgba(239,68,68,.35);
+ gap:14px;white-space:normal;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cd #cdmsg{font-size:16px;font-weight:700;line-height:1.45;color:#f8fafc;padding-top:14px}
+#cd .t{font-size:60px;line-height:1;letter-spacing:2px}
+#cd #cdb{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;margin:6px 0 0}
+#cd #cdb button,#cd #cdb .a-btn{width:100%;font-size:14px;padding:11px 14px;white-space:normal}
+#cd #cdb .a-btn{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1a1200;font-weight:800;border-radius:8px;box-shadow:0 4px 14px rgba(245,158,11,.38)}
+#cdm{display:block;position:absolute;top:10px;right:10px;padding:5px 10px;font-size:12px;background:rgba(30,38,51,.9)}
+/* estado minimizado: faixa acima da boleta */
+#cd.min{top:auto;bottom:85px;left:50%;transform:translateX(-50%);flex-direction:row;justify-content:center;gap:16px;
+ width:auto;max-width:560px;padding:8px 14px;border-radius:12px;overflow:visible}
+#cd.min #cdmsg,#cd.min #cdb{display:none}
+#cd.min #cdl{display:inline;font-weight:700;color:#f8fafc;white-space:nowrap}
+#cd.min .t{font-size:26px;letter-spacing:1px}
+#cd.min #cdm{position:static}
+}
 </style>
 </head>
 <body>
@@ -102,8 +123,8 @@ html,body{font-size:14px}#hd b{font-size:20px}#sc{font-size:14px}#sc strong{font
  <div class="row">Lote <select id="lot"><option>1</option><option>2</option><option>5</option><option>10</option></select>
   SL% <input id="slp" type="number" step=".1" value="0.5"> TP% <input id="tpp" type="number" step=".1" value="1"></div>
  <div class="act"><button id="bb">COMPRAR</button><button id="bs">VENDER</button><button id="bz">ZERAR</button><button id="be">🛡️ BE</button></div>
- <div id="cd"><div>⏳ Pausa anti-tilt: respire. Você ainda pode analisar o gráfico.</div><div class="t" id="cdt">05:00</div>
-  <div class="row"><button id="tst">Teste Rápido (15s)</button><a class="a-btn" id="tkt" href="https://pay.kiwify.com.br/DxGLyyP" target="_blank" rel="noopener noreferrer">Ticket Segunda Chance R$ 5,00</a></div></div>
+ <div id="cd"><button id="cdm" type="button">Minimizar / Ver Gráfico</button><span id="cdl">⏳ Anti-tilt</span><div id="cdmsg">⏳ Pausa anti-tilt: respire. Você ainda pode analisar o gráfico.</div><div class="t" id="cdt">05:00</div>
+  <div class="row" id="cdb"><button id="tst">Teste Rápido (15s)</button><a class="a-btn" id="tkt" href="https://pay.kiwify.com.br/DxGLyyP" target="_blank" rel="noopener noreferrer">Ticket Segunda Chance R$ 5,00</a></div></div>
 </div>
 
 <div class="m" id="mT"><div class="mb"><h2>Termos de Uso</h2>
@@ -211,6 +232,9 @@ $('#bb').onclick=()=>open(1);$('#bs').onclick=()=>open(-1);$('#bz').onclick=()=>
 $('#be').onclick=()=>{if(!isPro())return show('mS');if(!pos)return toast('Sem posição aberta.');
  if(pnl(price)<=0)return toast('BE só funciona com a operação no lucro.');pos.sl=pos.e;pos.be=1;toast('🛡️ Stop movido para a entrada (zero a zero).');ui();draw()};
 $('#tst').onclick=()=>startCD(false,15);
+/* minimizar / expandir card do cooldown (PC) */
+function cdMin(m){$('#cd').classList.toggle('min',m);$('#cdm').textContent=m?'Expandir':'Minimizar / Ver Gráfico'}
+$('#cdm').onclick=()=>cdMin(!$('#cd').classList.contains('min'));
 /* missoes */
 const MS=[['Abra uma operação com Stop Loss e Take Profit',40],['Feche uma operação no lucro ou use 🛡️ BE',60],['Faça 3 operações seguidas sem ser punido',100]];
 const RK=[[0,'Iniciante Impulsivo'],[50,'Operador Disciplinado'],[150,'Gestor de Mesa']];
@@ -226,6 +250,7 @@ function ui(){$('#bal').textContent=R(S.bal);const v=pnl(price);$('#pl').textCon
  $('#fnd').style.display=S.plan=='vit'?'inline':'none';
  const left=Math.ceil((S.cd-Date.now())/1e3);$('#cd').style.display=left>0?'flex':'none';
  if(left>0)$('#cdt').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+ else if($('#cd').classList.contains('min'))cdMin(false);
  $('#pro').textContent=S.plan=='vit'?'👑 FOUNDER':(isPro()?'👑 PRO ATIVO':'👑 PRO / LOJA');
  buildSel();buildTools()}
 setInterval(()=>{if(S.cd)ui()},500);
