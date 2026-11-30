@@ -3,171 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NoOvertrading — Simulador Anti-Tilt para traders</title>
-<meta name="description" content="Pare de queimar banca real por ansiedade. Simulador educacional com cotações 24/7, trava Anti-Tilt e saldo 100% fictício.">
-<meta name="theme-color" content="#0f141c">
-<link rel="icon" id="fav" type="image/svg+xml">
+<title>NoOvertrading — Simulador de Trading Anti-Tilt 100% de Graça</title>
+<meta name="description" content="Simulador de trading anti-tilt com cotações ao vivo 24/7 e saldo 100% fictício. Pare de queimar banca real por ansiedade. Teste agora, sem risco.">
+<meta name="theme-color" content="#05070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b0f;--pn:#0f141c;--ln:rgba(255,255,255,.08);--tx:#e6edf3;--mu:#8b97a8;--g:#10b981;--r:#ef4444;--au:#f59e0b;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{--g:#10b981;--r:#ef4444;--au:#f0b90b;--tx:#e8eef6;--mu:#9aa8ba}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--tx);font:500 16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-a{color:inherit}
-.w{max-width:1040px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:10;background:#0f141c;border-bottom:1px solid var(--ln);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.br{display:flex;align-items:center;gap:10px;text-decoration:none}
-.br b{font-size:18px;font-weight:800;letter-spacing:-.3px;color:#f8fafc}
-.ver{font:600 10px var(--mono);border:1px solid var(--ln);border-radius:5px;padding:1px 6px;color:var(--mu)}
-nav{display:flex;gap:18px;font-size:14px;font-weight:600;color:var(--mu)}
-nav a{text-decoration:none}nav a:hover{color:var(--tx)}
-.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:15px;padding:13px 20px;border-radius:10px;text-align:center;border:1px solid var(--ln)}
-.bg{background:var(--g);color:#fff;box-shadow:0 6px 20px rgba(16,185,129,.35),inset 0 1px 0 rgba(255,255,255,.2)}
-.ba{background:linear-gradient(135deg,#f59e0b,#d97706);color:#1a1200;border:0;box-shadow:0 6px 20px rgba(245,158,11,.3)}
-.bo{background:var(--pn)}
-.sm{padding:9px 14px;font-size:13px}
-.hero{padding:44px 0 32px;display:grid;gap:30px;align-items:center}
-.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-1.2px;color:#f8fafc;margin:16px 0 14px}
-.hero p{color:#b4bfcc;max-width:560px;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.tag{display:inline-block;font:600 12px var(--mono);color:var(--g);border:1px solid rgba(16,185,129,.4);border-radius:999px;padding:4px 12px;margin-top:18px}
-.mock{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.4)}
-.mock .sv{background:#07241c;border:1px solid #0c4435;border-radius:9px;padding:10px 12px;display:flex;justify-content:space-between;font-size:14px}
-.mock .sv strong{font-family:var(--mono);color:#34d399}
-.mock .cd{margin-top:12px;border:1px dashed rgba(239,68,68,.5);border-radius:9px;padding:14px;text-align:center;color:#b4bfcc;font-size:14px}
-.mock .cd i{display:block;font:800 30px var(--mono);color:var(--r);font-style:normal}
-.mock small{display:block;margin-top:10px;color:var(--mu);font-size:12px}
-.ad{max-width:728px;min-height:90px;margin:16px auto;border:1px dashed var(--ln);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#4b5563;font-size:11px;letter-spacing:.5px;position:relative;overflow:hidden}
-.ad::before{content:"Publicidade";position:absolute;top:3px;left:8px;font-size:9px;color:#4b5563}
-section{padding:46px 0}
-h2{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.6px;color:#f8fafc;margin-bottom:8px}
-.lead{color:var(--mu);margin-bottom:24px;max-width:620px}
-.grid{display:grid;gap:14px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.card h3{font-size:18px;font-weight:700;margin-bottom:6px;color:#f8fafc}
-.card p{color:#b4bfcc;font-size:15px}
-.card .ic{font-size:26px;margin-bottom:8px;display:block}
-.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--pn);margin-bottom:22px}
-table{width:100%;border-collapse:collapse;min-width:620px;font-size:14px}
-th,td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--ln)}
-th:first-child,td:first-child{text-align:left}
-th{font-weight:700;background:#0b1017;color:#f8fafc}
-tr:last-child td{border-bottom:0}
-.hl{background:rgba(245,158,11,.07)}
-.old{text-decoration:line-through;color:var(--mu);font-size:12px;display:block}
-.pr{font:700 15px var(--mono);color:#f8fafc}
-.bd{display:inline-block;background:var(--r);color:#fff;font-size:10px;font-weight:700;border-radius:5px;padding:2px 6px;margin-left:4px}
-.y{color:var(--g)}.n{color:var(--mu)}
-h3.sub{font-size:18px;margin:6px 0 10px;color:#f8fafc}
-.tl{position:relative;padding-left:28px;border-left:2px solid #1e2633;margin-left:8px}
-.tl div{position:relative;margin-bottom:22px}
-.tl div::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid #3b4452}
-.tl .cur::before{border-color:var(--g);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
-.tl h3{font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tl h3 span{font:700 12px var(--mono);background:var(--g);color:#fff;border-radius:5px;padding:2px 7px}
-.tl p{color:#b4bfcc;font-size:15px;margin-top:3px}
-footer{border-top:1px solid var(--ln);background:#0f141c;padding:30px 0 40px;color:var(--mu);font-size:13px}
-footer h4{color:var(--au);font-size:14px;margin-bottom:8px}
-footer p{margin-bottom:8px;max-width:860px}
-@media(min-width:760px){.hero{grid-template-columns:1.25fr .75fr}.grid.c2{grid-template-columns:1fr 1fr}.hero h1{margin-top:22px}}
-@media(max-width:560px){nav{display:none}.btn{width:100%}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(56px + env(safe-area-inset-top))}
+body{min-height:100vh;color:var(--tx);font:500 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;background:radial-gradient(60% 50% at 15% 5%,rgba(16,185,129,.14),transparent 70%),radial-gradient(55% 45% at 88% 18%,rgba(239,68,68,.10),transparent 70%),#05070a;background-attachment:fixed;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.16}
+main,footer{position:relative;z-index:1}
+.w{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:900;line-height:1.12}
+.mono,.pr,.bd,.seal{font-family:'JetBrains Mono',monospace}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:rgba(8,11,15,.85);border-bottom:1px solid rgba(255,255,255,.08)}
+.nv{display:flex;align-items:center;gap:14px;min-height:56px}
+.brand{display:flex;align-items:center;gap:8px;flex:none;color:#fff;text-decoration:none;font:800 17px Outfit,sans-serif}
+.mini{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(16,185,129,.6))}
+.brand small{font-size:11px;color:var(--au)}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{padding:8px 12px;border-radius:8px;color:var(--mu);font-size:14px;font-weight:600;text-decoration:none;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.open{flex:none;padding:8px 16px;border-radius:10px;color:#03130c;font-size:14px;font-weight:800;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 0 16px rgba(16,185,129,.45);transition:transform .2s}
+.open:hover{transform:translateY(-1px)}
+
+/* HERO */
+.hero{text-align:center;padding-top:44px;padding-bottom:28px}
+.stage{perspective:700px;display:flex;justify-content:center}
+.logo{width:115px;height:115px;animation:float3d 5s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(16,185,129,.7)) drop-shadow(0 0 28px rgba(240,185,11,.4))}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(5deg)}50%{transform:translateY(-16px) rotateY(12deg) rotateX(-5deg)}}
+.ver{display:inline-block;margin-top:12px;padding:3px 14px;border:1px solid var(--au);border-radius:99px;color:var(--au);font-size:13px}
+h1{font-size:clamp(32px,6.5vw,62px);margin:16px auto 14px;max-width:880px;background:linear-gradient(120deg,#fff 5%,#a7f3d0 40%,#10b981 72%,#f0b90b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(16,185,129,.25))}
+.big{font:900 clamp(24px,5vw,38px)/1.2 Outfit,sans-serif;color:var(--g);text-shadow:0 0 24px rgba(16,185,129,.75);max-width:860px;margin:0 auto 14px}
+.sub{color:var(--mu);max-width:640px;margin:0 auto 18px}
+.dn{display:flex;flex-direction:column;align-items:center;margin:2px 0 6px}
+.ch{width:42px;height:26px;margin-top:-4px;overflow:visible;filter:drop-shadow(0 0 5px rgba(16,185,129,.95)) drop-shadow(0 0 14px rgba(52,211,153,.55));animation:pulseChevron 1.6s ease-in-out infinite}
+.ch:nth-child(2){animation-delay:.2s}.ch:nth-child(3){animation-delay:.4s}
+@keyframes pulseChevron{0%,70%,100%{opacity:.18;transform:translateY(-4px)}35%{opacity:1;transform:translateY(3px)}}
+.cta{display:flex;justify-content:center;align-items:center;gap:clamp(6px,2vw,18px)}
+.sa{flex:none;width:clamp(30px,7vw,56px);overflow:visible;filter:drop-shadow(0 0 5px rgba(16,185,129,.9));animation:nudge 1s ease-in-out infinite}
+.sa.L{--dx:10px}.sa.R{--dx:-10px}
+@keyframes nudge{50%{transform:translateX(var(--dx))}}
+.gi{width:26px;height:26px;flex:none}
+.btn{display:inline-block;text-decoration:none;font-weight:900;border-radius:16px;text-align:center;transition:transform .25s,box-shadow .25s}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:20px 36px;font-size:20px;color:#03130c;background:linear-gradient(135deg,#10b981,#059669);border:2px solid #6ee7b7;box-shadow:0 0 32px rgba(16,185,129,.6);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 58px rgba(16,185,129,.95),0 0 100px rgba(16,185,129,.35)}}
+.go:hover{transform:scale(1.06) translateY(-3px)}
+.pro{margin-top:20px;padding:14px 26px;font-size:16px;color:#1a1200;background:linear-gradient(135deg,#fcd34d,#f0b90b);border:2px solid var(--r);box-shadow:0 0 24px rgba(239,68,68,.5)}
+.pro:hover{transform:translateY(-3px);box-shadow:0 0 38px rgba(239,68,68,.8)}
+.tag{margin-top:18px;color:var(--mu);font-size:14px}
+
+/* SECTIONS + CARDS */
+section{padding-block:44px}
+h2{font-size:clamp(26px,4.4vw,40px);text-align:center;margin-bottom:8px}
+.lead{text-align:center;color:var(--mu);margin:0 auto 30px;max-width:640px}
+.grid,.plans{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));perspective:1100px}
+.card{--c:16,185,129;position:relative;padding:26px 24px;border-radius:20px;background:rgba(15,20,28,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(var(--c),.6);box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 24px rgba(var(--c),.2),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .35s,box-shadow .35s}
+.card:nth-child(even){--c:239,68,68}
+.card:hover{transform:translateY(-10px) rotateX(7deg);box-shadow:0 22px 54px rgba(0,0,0,.6),0 0 40px rgba(var(--c),.45),inset 0 1px 0 rgba(255,255,255,.1)}
+.card h3{font-size:21px;margin:10px 0 8px}
+.card p{color:var(--mu);font-size:15px;margin-bottom:16px}
+.ic{font-size:34px;line-height:1}
+.ad{max-width:728px;min-height:90px;margin:24px auto;border:1px dashed rgba(255,255,255,.12);border-radius:10px;text-align:center;overflow:hidden}
+.ad::before{content:"Publicidade";display:block;padding:3px 0;color:rgba(255,255,255,.28);font-size:11px}
+
+/* PLANOS */
+.plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));row-gap:34px}
+.plans .card{display:flex;flex-direction:column}
+.plans.duo{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.plans.duo .feat{grid-column:auto;align-items:stretch;text-align:left}
+.plans.duo .buy{margin-top:auto}
+.plans .feat{grid-column:1/-1;align-items:center;text-align:center;border:2px solid transparent;background:linear-gradient(rgba(15,20,28,.92),rgba(15,20,28,.92)) padding-box,linear-gradient(135deg,#10b981,#f0b90b) border-box;box-shadow:0 0 44px rgba(16,185,129,.35),0 0 70px rgba(240,185,11,.15)}
+.seal{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:6px 18px;border-radius:99px;background:var(--r);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 22px rgba(239,68,68,.7)}
+.pr{margin:10px 0 6px;font-size:15px;color:var(--mu)}
+.card .pr{margin-bottom:6px}
+.pr b{font-size:28px;color:#fff}
+.pr s{color:var(--r)}
+.feat .pr b{font-size:42px;color:var(--g);text-shadow:0 0 22px rgba(16,185,129,.6)}
+.buy{display:block;margin-top:auto;padding:13px 16px;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;color:#6ee7b7;border:1px solid var(--g);background:rgba(16,185,129,.12);transition:background .25s,color .25s}
+.buy:hover{background:var(--g);color:#03130c}
+.feat .buy{display:inline-block;margin-top:6px;padding:16px 38px;font-size:18px;font-weight:900;color:#03130c;border:0;background:linear-gradient(135deg,#10b981,#f0b90b);box-shadow:0 0 28px rgba(16,185,129,.5)}
+
+/* CHANGELOG */
+#versoes{max-width:760px;margin:0 auto;padding-block:28px}
+#versoes h2{font-size:19px;margin-bottom:4px}
+#versoes .lead{font-size:13px;margin-bottom:16px}
+.tl{list-style:none;margin:0 auto;padding-left:22px;border-left:2px solid rgba(255,255,255,.12)}
+.tl li{--c:16,185,129;position:relative;margin-bottom:10px;padding:12px 16px;border:1px solid rgba(var(--c),.28);border-radius:12px;background:rgba(15,20,28,.7);font-size:13px;line-height:1.5}
+.tl li.r{--c:239,68,68}
+.tl li::before{content:"";position:absolute;left:-29px;top:15px;width:10px;height:10px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 10px rgb(var(--c))}
+.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:11px;color:rgb(var(--c));border:1px solid rgba(var(--c),.7);background:rgba(var(--c),.12)}
+.tl p{margin:6px 0 0;color:var(--mu);font-size:13px}
+
+/* RODAPÉ */
+footer{margin-top:30px;padding:32px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08);background:rgba(5,7,10,.88);color:var(--mu);font-size:13px;text-align:center}
+footer p{max-width:820px;margin:0 auto 8px}
+footer b{color:var(--tx)}
+
+.warn{max-width:820px;margin:0 auto 20px;padding:16px 18px;text-align:left;font-size:14px;line-height:1.6;color:var(--tx);background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.5);border-left:5px solid var(--r);border-radius:12px;box-shadow:0 0 28px rgba(239,68,68,.16)}
+.warn strong{display:block;margin-bottom:6px;color:#fca5a5;font:800 15px/1.35 Outfit,sans-serif}
+@media(max-width:700px){html{scroll-padding-top:calc(92px + env(safe-area-inset-top))}.nv{flex-wrap:wrap;gap:0 10px;padding-top:8px;padding-bottom:2px}.links{order:3;flex:1 0 100%;margin:2px -8px 0}.open{margin-left:auto}}
+@media(max-width:560px){.go{padding:18px 16px;font-size:clamp(15px,4.4vw,18px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 100 100"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141920"/><stop offset="1" stop-color="#090c10"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".55" stop-color="#f0b90b"/><stop offset="1" stop-color="#ca8a04"/></linearGradient><filter id="gw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="1" y="1" width="98" height="98" rx="22" fill="url(#gb)" stroke="#262c36" stroke-width="2"/><path d="M50 12L82 20V52C82 72 66 84 50 90" fill="none" stroke="url(#gg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 17L77 24V52C77 69 64 79 50 85" fill="none" stroke="#fde047" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round"/><g filter="url(#gw)"><path d="M22 20V80M42 20V80" stroke="#0ecb81" stroke-width="2.4" stroke-linecap="round"/><rect x="17.5" y="32" width="9" height="36" rx="1.8" fill="#0ecb81"/><rect x="37.5" y="32" width="9" height="36" rx="1.8" fill="#0ecb81"/><path d="M24 36L40 64" stroke="#0ecb81" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="64" cy="50" rx="10" ry="17" fill="none" stroke="#090c10" stroke-width="10.5"/><ellipse cx="64" cy="50" rx="10" ry="17" fill="none" stroke="#0ecb81" stroke-width="7"/></g><ellipse cx="64" cy="50" rx="6.4" ry="13.4" fill="none" stroke="#090c10" stroke-width="1.4"/></symbol></svg>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<header><div class="w">
- <a class="br" href="#topo"><svg width="40" height="40" role="img" aria-label="NoOvertrading"><use href="#lg"/></svg><b>NoOvertrading</b><span class="ver">v1.4</span></a>
- <nav><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#versoes">Versões</a></nav>
- <a class="btn bg sm" href="./index.html">Abrir simulador</a>
-</div></header>
-
-<main id="topo">
-<div class="w hero">
- <div>
-  <svg width="72" height="72" role="img" aria-label="Logotipo NoOvertrading"><use href="#lg"/></svg>
-  <h1>Pare de queimar banca real por ansiedade</h1>
-  <p>O NoOvertrading é um simulador com cotações 24/7 e saldo 100% fictício. Treine entradas, stop e alvo sem arriscar um centavo e deixe a trava Anti-Tilt segurar o impulso antes que ele custe caro.</p>
-  <span class="tag">Saldo fictício · Sem dinheiro real</span>
-  <div class="cta">
-   <a class="btn bg" href="./index.html">🚀 Abrir Simulador Grátis</a>
-   <a class="btn ba" href="https://pay.kiwify.com.br/BhvPEoE" target="_blank" rel="noopener noreferrer">👑 Assinar PRO (1º mês R$ 19,90)</a>
+<nav class="nav" aria-label="Menu principal">
+  <div class="nv w">
+    <a class="brand" href="#topo"><svg class="mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#lg"/></svg>NoOvertrading <small class="mono">v1.4</small></a>
+    <div class="links"><a href="#como-funciona">Como Funciona</a><a href="#planos">Planos PRO</a><a href="#passes">Passes</a><a href="#versoes">Atualizações</a></div>
+    <a class="open" href="./index.html">Abrir App</a>
   </div>
- </div>
- <div class="mock" aria-hidden="true">
-  <div class="sv"><span>Capital Real Salvo</span><strong>R$ 1.240,00</strong></div>
-  <div class="cd">⏳ Pausa anti-tilt<i>04:32</i>Respire. O gráfico continua liberado.</div>
-  <small>Ilustração do simulador. Valores de exemplo.</small>
- </div>
-</div>
+</nav>
 
-<div class="w"><div class="ad">
-<!-- COLE AQUI O CÓDIGO DO BANNER ADSENSE / ADSTERRA / MONETAG -->
-</div></div>
+<main>
+<header class="hero w" id="topo">
+  <div class="stage">
+    <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logotipo NoOvertrading">
+      <defs>
+        <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f0b90b"/><stop offset="1" stop-color="#a87400"/></linearGradient>
+        <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient>
+      </defs>
+      <g id="lg">
+      <rect x="3" y="3" width="114" height="114" rx="28" fill="#11161f" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+      <path d="M62 17H100V62C100 82 84 95 62 104" fill="none" stroke="url(#au)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="url(#gr)" stroke="#10b981" stroke-width="2.5" stroke-linecap="round">
+        <path d="M17.5 31V92M41.5 31V92M70 30V42M70 82V94" fill="none"/>
+        <rect x="14" y="42" width="7" height="40" rx="2"/>
+        <rect x="38" y="42" width="7" height="40" rx="2"/>
+        <path d="M14 42H21L45 82H38Z"/>
+        <rect x="55" y="42" width="30" height="40" rx="15" fill="none" stroke-width="7"/>
+      </g>
+      </g>
+    </svg>
+  </div>
+  <span class="ver mono">v1.4 · PWA</span>
+  <h1>Pare de queimar banca real por ansiedade</h1>
+  <p class="big">SIMULADOR 100% DE GRAÇA — TESTE AGORA SEM RISCO!</p>
+  <p class="sub">Simulador de trading anti-tilt com cotações ao vivo 24/7 e saldo 100% fictício.</p>
+  <div class="dn" aria-hidden="true">
+    <svg class="ch" viewBox="0 0 48 30" fill="none" stroke="url(#chv)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="chv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><path d="M6 4l18 12L42 4M6 15l18 12 18-12"/></svg>
+    <svg class="ch" viewBox="0 0 48 30" fill="none" stroke="url(#chv)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l18 12L42 4M6 15l18 12 18-12"/></svg>
+    <svg class="ch" viewBox="0 0 48 30" fill="none" stroke="url(#chv)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l18 12L42 4M6 15l18 12 18-12"/></svg>
+  </div>
+  <div class="cta">
+    <svg class="sa L" viewBox="0 0 48 24" fill="none" stroke="url(#chv)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h40M32 3l10 9-10 9"/></svg>
+    <a class="btn go" href="./index.html"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>ABRIR SIMULADOR DE GRAÇA AGORA</a>
+    <svg class="sa R" viewBox="0 0 48 24" fill="none" stroke="url(#chv)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M46 12H6M16 3L6 12l10 9"/></svg>
+  </div>
+  <a class="btn pro" href="https://pay.kiwify.com.br/BhvPEoE" target="_blank" rel="noopener noreferrer">👑 Assinar PRO (1º mês R$ 19,90)</a>
+  <p class="tag">Saldo 100% fictício • Cotações ao vivo 24/7 • Instale como app (PWA)</p>
+</header>
 
-<section id="como"><div class="w">
- <h2>Como funciona</h2>
- <p class="lead">Quatro mecanismos para treinar disciplina antes de operar com dinheiro de verdade.</p>
- <div class="grid c2">
-  <div class="card"><span class="ic">⏳</span><h3>Trava Anti-Tilt</h3><p>Perdeu mais de 15% da banca na sessão ou deu mais de 5 cliques em 2 minutos? Compra e venda travam por 5 minutos no Plano Grátis ou 1 minuto no PRO. Você continua analisando o gráfico e traçando linhas durante a pausa.</p></div>
-  <div class="card"><span class="ic">📊</span><h3>Volume por Preço e ferramentas</h3><p>O VAP mostra na lateral do gráfico onde o volume foi negociado, com predominância compradora em verde e vendedora em vermelho. Há zoom e rolagem livre no histórico, linhas de suporte e resistência, e no PRO tendência, zonas, calculadora risco/retorno, médias móveis, Bollinger e replay 5x.</p></div>
-  <div class="card"><span class="ic">🛡️</span><h3>Capital Real Salvo</h3><p>Cada impulso bloqueado pela trava soma ao placar o prejuízo virtual que você evitou. Missões de disciplina dão XP e evoluem sua patente: de Iniciante Impulsivo a Gestor de Mesa.</p></div>
-  <div class="card"><span class="ic">🌎</span><h3>18 ativos para treinar</h3><p>Cripto 24h (BTC, ETH, SOL, XRP, DOGE, BNB), WIN, WDO, PETR4, VALE3, ITUB4, BBAS3, Ouro, US100, US500, EUR/USD, GBP/USD e NVDA. Cripto e ouro usam cotação ao vivo; os demais usam preços simulados. BTC e ETH são grátis.</p></div>
- </div>
-</div></section>
+<section class="w" id="como-funciona">
+  <h2>Como funciona</h2>
+  <p class="lead">Treine a cabeça, não a conta: o simulador segura a ansiedade antes que ela custe dinheiro real.</p>
+  <div class="grid">
+    <article class="card"><div class="ic">🛡️</div><h3>Trava Anti-Tilt Inteligente</h3><p>Se você perder &gt;15% na sessão ou fizer &gt;5 cliques em 2 min, a boleta trava por 5 min (Grátis) ou 1 min (PRO) para esfriar a cabeça.</p></article>
+    <article class="card"><div class="ic">📊</div><h3>Volume por Preço (VAP) &amp; Ferramentas PRO</h3><p>Indicador de volume lateral estilo Profit, linhas de tendência (LTA/LTB), calculadora Risco/Retorno e Breakeven com 1 toque.</p></article>
+    <article class="card"><div class="ic">💰</div><h3>Placar de Capital Real Salvo</h3><p>Acompanhe em tempo real quanto dinheiro real você deixou de queimar na corretora usando o simulador.</p></article>
+    <article class="card"><div class="ic">⚡</div><h3>18 Ativos ao Vivo 24/7</h3><p>Opere Criptomoedas 24h (mesmo no fim de semana), Mini-Índice (WIN), Mini-Dólar (WDO), Ouro Spot e Ações.</p></article>
+  </div>
+  <div class="ad" aria-label="Espaço publicitário"><!-- COLE AQUI O CÓDIGO DO BANNER ADSENSE / ADSTERRA / MONETAG --></div>
+</section>
 
-<section id="planos" style="padding-top:10px"><div class="w">
- <h2>Planos e passes</h2>
- <p class="lead">Comece grátis. Assine só quando quiser mais ativos, ferramentas e uma pausa menor.</p>
- <div class="tw"><table>
-  <thead><tr><th></th><th>Plano Grátis</th><th class="hl">Plano PRO Mensal <span class="bd">🔥 OFERTA 1º MÊS</span></th><th>Acesso Vitalício Founder</th></tr></thead>
-  <tbody>
-   <tr><td>Preço</td><td class="pr">R$ 0</td><td class="pr hl"><span class="old">de R$ 29,90</span>R$ 19,90 no 1º mês<br><small style="font:500 12px Inter;color:var(--mu)">depois R$ 29,90/mês</small></td><td class="pr">R$ 97,00 único</td></tr>
-   <tr><td>Ativos</td><td>BTC e ETH</td><td class="hl y">Todos os 18</td><td class="y">Todos os 18</td></tr>
-   <tr><td>Punição Anti-Tilt</td><td>5 min</td><td class="hl y">1 min</td><td class="y">1 min</td></tr>
-   <tr><td>Ferramentas PRO e BE</td><td class="n">🔒 Bloqueadas</td><td class="hl y">Ilimitadas</td><td class="y">Ilimitadas</td></tr>
-   <tr><td>Ranking Oficial</td><td class="n">—</td><td class="hl y">Incluso</td><td class="y">Incluso</td></tr>
-   <tr><td>Selo 👑 Founder</td><td class="n">—</td><td class="hl n">—</td><td class="y">Acesso eterno + selo</td></tr>
-   <tr><td></td><td><a class="btn bo sm" href="./index.html">Usar grátis</a></td><td class="hl"><a class="btn ba sm" href="https://pay.kiwify.com.br/BhvPEoE" target="_blank" rel="noopener noreferrer">Assinar PRO</a></td><td><a class="btn bg sm" href="https://pay.kiwify.com.br/L43qk4G" target="_blank" rel="noopener noreferrer">Quero ser Founder</a></td></tr>
-  </tbody></table></div>
- <h3 class="sub">Passes avulsos</h3>
- <div class="tw"><table>
-  <thead><tr><th>Passe</th><th>O que faz</th><th>Preço</th><th></th></tr></thead>
-  <tbody>
-   <tr><td>Passe Fim de Semana 48h</td><td>Libera os 18 ativos e as ferramentas PRO por 48 horas</td><td class="pr">R$ 9,90</td><td><a class="btn bg sm" href="https://pay.kiwify.com.br/UxKbR6Y" target="_blank" rel="noopener noreferrer">Comprar</a></td></tr>
-   <tr><td>Ticket Segunda Chance</td><td>Zera a punição atual e recarrega a banca</td><td class="pr">R$ 5,00</td><td><a class="btn bg sm" href="https://pay.kiwify.com.br/DxGLyyP" target="_blank" rel="noopener noreferrer">Comprar</a></td></tr>
-   <tr><td>Escudo Anti-Tilt (Vida Extra)</td><td>+1 escudo que cancela a próxima punição</td><td class="pr">R$ 6,90</td><td><a class="btn bg sm" href="https://pay.kiwify.com.br/gOa7UXZ" target="_blank" rel="noopener noreferrer">Comprar</a></td></tr>
-   <tr><td>Conta Baleia R$ 1 Milhão</td><td>Saldo fictício de R$ 1.000.000,00</td><td class="pr">R$ 7,90</td><td><a class="btn bg sm" href="https://pay.kiwify.com.br/tKgsTOa" target="_blank" rel="noopener noreferrer">Comprar</a></td></tr>
-   <tr><td>Desafio Mesa Proprietária</td><td>Modo exame: banca de R$ 50.000, meta +10%, limite -5% e certificado digital</td><td class="pr">R$ 19,90</td><td><a class="btn bg sm" href="https://pay.kiwify.com.br/DMNEx8H" target="_blank" rel="noopener noreferrer">Comprar</a></td></tr>
-  </tbody></table></div>
-</div></section>
+<section class="w" id="planos">
+  <h2>Planos PRO</h2>
+  <p class="lead">O simulador é grátis. Desbloqueie as ferramentas PRO com o plano que combina com você.</p>
+  <div class="plans duo">
+    <article class="card feat">
+      <span class="seal">🔥 OFERTA 1º MÊS</span>
+      <div class="ic">👑</div>
+      <h3>Plano PRO Mensal</h3>
+      <p class="pr">De <s>R$ 29,90</s> por <b>R$ 19,90</b> no 1º mês</p>
+      <p>Depois R$ 29,90/mês. Todas as ferramentas PRO (VAP, LTA/LTB, Risco/Retorno e Breakeven) e trava Anti-Tilt de apenas 1 min.</p>
+      <a class="buy" href="https://pay.kiwify.com.br/BhvPEoE" target="_blank" rel="noopener noreferrer">Assinar PRO Mensal</a>
+    </article>
+    <article class="card">
+      <div class="ic">🏆</div><h3>Acesso Vitalício Founder</h3>
+      <p class="pr"><b>R$ 97,00</b> único</p>
+      <p>Pague uma vez e tenha acesso vitalício.</p>
+      <a class="buy" href="https://pay.kiwify.com.br/L43qk4G" target="_blank" rel="noopener noreferrer">Quero ser Founder</a>
+    </article>
+    </div>
+</section>
 
-<section id="versoes" style="padding-top:10px"><div class="w">
- <h2>Histórico de atualizações</h2>
- <p class="lead">O simulador evolui a cada versão.</p>
- <div class="tl">
-  <div class="cur"><h3><span>v1.4</span>Atual</h3><p>Zoom e rolagem livre no histórico do gráfico, Volume por Preço lateral (VAP) e acabamento institucional.</p></div>
-  <div><h3><span style="background:#3b4452">v1.3</span></h3><p>Tipografia Inter + JetBrains Mono e correção de área segura no topo do iPhone.</p></div>
-  <div><h3><span style="background:#3b4452">v1.2</span></h3><p>Logotipo vetorial oficial, 18 ativos e ferramentas gráficas PRO com cadeado.</p></div>
-  <div><h3><span style="background:#3b4452">v1.0</span></h3><p>Lançamento oficial do simulador com trava Anti-Tilt.</p></div>
- </div>
- <div class="cta"><a class="btn bg" href="./index.html">🚀 Abrir Simulador Grátis</a></div>
-</div></section>
+<section class="w" id="passes">
+  <h2>Passes avulsos</h2>
+  <p class="lead">Compre só o passe de que precisa.</p>
+  <div class="plans">
+    <article class="card">
+      <div class="ic">🎟️</div><h3>Passe Fim de Semana 48h</h3>
+      <p class="pr"><b>R$ 9,90</b> único</p>
+      <p>Passe de 48h para treinar no fim de semana, com criptomoedas ao vivo 24h.</p>
+      <a class="buy" href="https://pay.kiwify.com.br/UxKbR6Y" target="_blank" rel="noopener noreferrer">Garantir passe 48h</a>
+    </article>
+    <article class="card">
+      <div class="ic">📈</div><h3>Desafio Mesa Proprietária</h3>
+      <p class="pr"><b>R$ 19,90</b></p>
+      <p>Exame de banca de R$ 50 mil: meta de +10% e perda máxima de -5%.</p>
+      <a class="buy" href="https://pay.kiwify.com.br/DMNEx8H" target="_blank" rel="noopener noreferrer">Aceitar o desafio</a>
+    </article>
+    <article class="card">
+      <div class="ic">🔄</div><h3>Ticket Segunda Chance</h3>
+      <p class="pr"><b>R$ 5,00</b></p>
+      <p>Zera a punição da trava Anti-Tilt na hora.</p>
+      <a class="buy" href="https://pay.kiwify.com.br/DxGLyyP" target="_blank" rel="noopener noreferrer">Comprar Segunda Chance</a>
+    </article>
+    <article class="card">
+      <div class="ic">🛡️</div><h3>Escudo Anti-Tilt / Vida Extra</h3>
+      <p class="pr"><b>R$ 6,90</b></p>
+      <p>Proteção extra: uma vida a mais contra a trava Anti-Tilt.</p>
+      <a class="buy" href="https://pay.kiwify.com.br/gOa7UXZ" target="_blank" rel="noopener noreferrer">Comprar Escudo</a>
+    </article>
+    <article class="card">
+      <div class="ic">🐋</div><h3>Conta Baleia R$ 1 Milhão</h3>
+      <p class="pr"><b>R$ 7,90</b></p>
+      <p>Simule com uma conta fictícia de R$ 1 milhão.</p>
+      <a class="buy" href="https://pay.kiwify.com.br/tKgsTOa" target="_blank" rel="noopener noreferrer">Liberar Conta Baleia</a>
+    </article>
+  </div>
+</section>
+
+<section class="w" id="versoes">
+  <h2>Histórico de atualizações</h2>
+  <p class="lead">Evolução do NoOvertrading, versão por versão.</p>
+  <ol class="tl">
+    <li><span class="bd">v1.4 · Atual</span><p>Zoom e rolagem livre no histórico do gráfico, Volume por Preço lateral (VAP) e acabamento visual institucional.</p></li>
+    <li class="r"><span class="bd">v1.3</span><p>Tipografia Inter + JetBrains Mono e correção de área segura no topo do iPhone.</p></li>
+    <li><span class="bd">v1.2</span><p>Logotipo vetorial oficial, 18 ativos e ferramentas gráficas PRO com cadeado.</p></li>
+    <li class="r"><span class="bd">v1.0</span><p>Lançamento oficial do simulador com trava Anti-Tilt e placar de Capital Real Salvo.</p></li>
+  </ol>
+</section>
 </main>
 
-<footer><div class="w">
- <h4>Aviso legal</h4>
- <p>O NoOvertrading é uma ferramenta estritamente educacional e recreativa. Todas as operações usam saldo 100% fictício: nenhum dinheiro real é movimentado, depositado ou sacado.</p>
- <p>Não há promessa de rentabilidade, e resultados no simulador não garantem resultados no mercado real. Nada neste site é recomendação de investimento, consultoria financeira ou oferta de valores mobiliários. Operar em mercados reais envolve risco de perda do capital.</p>
- <p>Cotações de criptomoedas e ouro (PAXG) vêm ao vivo de fonte pública; os demais ativos usam preços simulados. Pagamentos de planos e passes são processados pela Kiwify.</p>
- <p>© NoOvertrading v1.4 · Todos os direitos reservados.</p>
-</div></footer>
+<footer>
+  <div class="w">
+    <div class="warn" role="note">
+      <strong>AVISO IMPORTANTE — NÃO É CASA DE APOSTAS NEM JOGO DE AZAR:</strong>
+      O <b>NoOvertrading</b> é uma ferramenta 100% educacional e de treinamento comportamental/emocional para análise gráfica. Não envolve apostas, sorteios, palpites, dinheiro real ou promessa de retorno financeiro. Todo o capital exibido na tela é estritamente fictício e sem valor monetário.
+    </div>
+    <p><b>⚖️ Aviso legal:</b> o <b>NoOvertrading</b> é uma ferramenta <b>estritamente educacional e recreativa</b>. Opera 100% com saldo fictício, sem qualquer movimentação financeira real e sem promessa de rentabilidade.</p>
+    <p>Resultados simulados não representam resultados reais, não garantem ganhos futuros e não constituem recomendação de investimento.</p>
+    <p class="mono">NoOvertrading v1.4 © 2026</p>
+  </div>
+</footer>
+
 <script>
-try{const s=document.createElement('div');s.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+document.querySelector('#lg').innerHTML+'</svg>';
-document.getElementById('fav').href='data:image/svg+xml;utf8,'+encodeURIComponent(s.innerHTML)}catch(e){}
+(()=>{
+const c=document.getElementById('bg'),x=c.getContext('2d'),G='#10b981',R='#ef4444',
+m=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,t=0;
+const rs=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
+const h=(i,z)=>{const s=Math.sin(i*127.1+z*311.7)*43758.5453;return s-Math.floor(s)};
+const p=(i,z)=>100+34*Math.sin(i*.11+z*2)+16*Math.sin(i*.37+z)+(h(i,z)-.5)*14;
+function f(){
+  x.clearRect(0,0,W,H);
+  const hz=H*.36,cx=W/2;
+  x.shadowBlur=0;x.lineWidth=1;x.strokeStyle='rgba(190,205,225,.55)';
+  for(let k=-14;k<=14;k++){x.beginPath();x.moveTo(cx+k*10,hz);x.lineTo(cx+k*W/7,H);x.stroke()}
+  for(let k=1;k<=12;k++){const y=hz+(H-hz)*Math.pow(k/12,2.2);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+  [.55,.9,1.4].forEach((s,z)=>{
+    const sp=24*s,bw=sp*.6,k=3*s,y0=hz+(H-hz)*s*.45+55*s,sh=t*.5*s,i0=Math.floor(sh/sp),fx=sh-i0*sp;
+    x.lineWidth=Math.max(1,1.6*s);
+    for(let n=-2;n<W/sp+2;n++){
+      const i=i0+n,o=p(i-1,z),e=p(i,z),hi=Math.max(o,e)+h(i,z)*9,lo=Math.min(o,e)-h(i+9,z)*9,px=n*sp-fx,col=e>=o?G:R;
+      x.shadowColor=x.strokeStyle=x.fillStyle=col;x.shadowBlur=14*s;
+      x.beginPath();x.moveTo(px,y0-hi*k);x.lineTo(px,y0-lo*k);x.stroke();
+      x.fillRect(px-bw/2,y0-Math.max(o,e)*k,bw,Math.max(2,Math.abs(e-o)*k));
+    }
+  });
+  t++;
+}
+addEventListener('resize',()=>{rs();m&&f()});
+rs();
+(function a(){f();m||requestAnimationFrame(a)})();
+})();
 </script>
 </body>
 </html>
