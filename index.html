@@ -346,5 +346,18 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
 /* inicio */
 sess=S.bal;build(cur);buildSel();buildTools();rs();ui();connect();loadQuote();if(!S.ok)show('mT');
 </script>
+ <script>
+  (function() {
+    var estado = JSON.stringify(localStorage);
+    var ehPago = estado.includes('"pro":true') || estado.includes('"vitalicio":true') || estado.includes('PRO') || estado.includes('VITALICIO') || estado.includes('FIMDESEMANA');
+    if (!ehPago) {
+      var s = document.createElement('script');
+      s.dataset.zone = '12389442';
+      s.src = 'https://n6wxm.com/vignette.min.js';
+      [document.documentElement, document.body].filter(Boolean).pop().appendChild(s);
+    }
+  })();
+</script>
+
 </body>
 </html>
