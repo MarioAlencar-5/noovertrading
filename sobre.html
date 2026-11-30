@@ -72,8 +72,12 @@ h2{font-size:clamp(26px,4.4vw,40px);text-align:center;margin-bottom:8px}
 .card h3{font-size:21px;margin:10px 0 8px}
 .card p{color:var(--mu);font-size:15px;margin-bottom:16px}
 .ic{font-size:34px;line-height:1}
+
+/* PUBLICIDADE (3 blocos) */
 .ad{max-width:728px;min-height:90px;margin:24px auto;border:1px dashed rgba(255,255,255,.12);border-radius:10px;text-align:center;overflow:hidden}
 .ad::before{content:"Publicidade";display:block;padding:3px 0;color:rgba(255,255,255,.28);font-size:11px}
+.ad-slot{max-width:728px;width:100%;min-height:90px;margin:32px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,20,28,.65);border:1px dashed rgba(255,255,255,.12);border-radius:12px;padding:10px;overflow-x:auto}
+.ad-label{display:block;align-self:center;margin-bottom:6px;color:rgba(255,255,255,.3);font-size:11px;letter-spacing:.08em;line-height:1.2}
 
 /* PLANOS */
 .plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));row-gap:34px}
@@ -92,7 +96,7 @@ h2{font-size:clamp(26px,4.4vw,40px);text-align:center;margin-bottom:8px}
 .buy:hover{background:var(--g);color:#03130c}
 .feat .buy{display:inline-block;margin-top:6px;padding:16px 38px;font-size:18px;font-weight:900;color:#03130c;border:0;background:linear-gradient(135deg,#10b981,#f0b90b);box-shadow:0 0 28px rgba(16,185,129,.5)}
 
-/* CHANGELOG */
+/* CHANGELOG (compacto, 13px) */
 #versoes{max-width:760px;margin:0 auto;padding-block:28px}
 #versoes h2{font-size:19px;margin-bottom:4px}
 #versoes .lead{font-size:13px;margin-bottom:16px}
@@ -100,7 +104,7 @@ h2{font-size:clamp(26px,4.4vw,40px);text-align:center;margin-bottom:8px}
 .tl li{--c:16,185,129;position:relative;margin-bottom:10px;padding:12px 16px;border:1px solid rgba(var(--c),.28);border-radius:12px;background:rgba(15,20,28,.7);font-size:13px;line-height:1.5}
 .tl li.r{--c:239,68,68}
 .tl li::before{content:"";position:absolute;left:-29px;top:15px;width:10px;height:10px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 10px rgb(var(--c))}
-.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:11px;color:rgb(var(--c));border:1px solid rgba(var(--c),.7);background:rgba(var(--c),.12)}
+.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:13px;color:rgb(var(--c));border:1px solid rgba(var(--c),.7);background:rgba(var(--c),.12)}
 .tl p{margin:6px 0 0;color:var(--mu);font-size:13px}
 
 /* RODAPÉ */
@@ -174,6 +178,7 @@ footer b{color:var(--tx)}
     <article class="card"><div class="ic">💰</div><h3>Placar de Capital Real Salvo</h3><p>Acompanhe em tempo real quanto dinheiro real você deixou de queimar na corretora usando o simulador.</p></article>
     <article class="card"><div class="ic">⚡</div><h3>18 Ativos ao Vivo 24/7</h3><p>Opere Criptomoedas 24h (mesmo no fim de semana), Mini-Índice (WIN), Mini-Dólar (WDO), Ouro Spot e Ações.</p></article>
   </div>
+  <!-- BLOCO 1 (TOPO) — Adsterra já existente, mantido intacto -->
   <div class="ad" aria-label="Espaço publicitário"><script>
   atOptions = {
     'key' : '1a03ffc8f7f5d732df12290991362c2e',
@@ -185,6 +190,14 @@ footer b{color:var(--tx)}
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/1a03ffc8f7f5d732df12290991362c2e"></script></div>
 </section>
+
+<!-- BLOCO 2 (MEIO) — entre "Como Funciona" e "Planos PRO" -->
+<div class="w">
+  <div class="ad-slot" id="ad-2" aria-label="Espaço publicitário">
+    <span class="ad-label">PUBLICIDADE</span>
+    <!-- COLE AQUI O SCRIPT DO ANÚNCIO 2 (ADSTERRA 728x90 OU 300x250) -->
+  </div>
+</div>
 
 <section class="w" id="planos">
   <h2>Planos PRO</h2>
@@ -204,7 +217,7 @@ footer b{color:var(--tx)}
       <p>Pague uma vez e tenha acesso vitalício.</p>
       <a class="buy" href="https://pay.kiwify.com.br/L43qk4G" target="_blank" rel="noopener noreferrer">Quero ser Founder</a>
     </article>
-    </div>
+  </div>
 </section>
 
 <section class="w" id="passes">
@@ -243,6 +256,14 @@ footer b{color:var(--tx)}
     </article>
   </div>
 </section>
+
+<!-- BLOCO 3 (FINAL) — logo acima de "Histórico de Atualizações" -->
+<div class="w">
+  <div class="ad-slot" id="ad-3" aria-label="Espaço publicitário">
+    <span class="ad-label">PUBLICIDADE</span>
+    <!-- COLE AQUI O SCRIPT DO ANÚNCIO 3 (ADSTERRA 728x90 OU NATIVE BANNER) -->
+  </div>
+</div>
 
 <section class="w" id="versoes">
   <h2>Histórico de atualizações</h2>
