@@ -383,6 +383,11 @@ sess=S.bal;build(cur);buildSel();buildTools();rs();ui();connect();loadQuote();if
     }
   })();
 </script>
+<script>
+  setInterval(() => {
+    document.querySelectorAll('a[href*="netlify.com"], [id*="netlify"]').forEach(el => el.remove());
+  }, 1000);
+</script>
 
 </body>
 </html>
